@@ -12,12 +12,15 @@ function Sidebar() {
   ]
 
   return (
-    <aside className="w-64 min-h-screen bg-slate-900 border-r border-slate-800 p-6">
+    <aside className="w-64 min-h-screen bg-slate-900 border-r border-slate-800 p-6 flex flex-col">
+
+      {/* Logo */}
       <h1 className="text-2xl font-bold text-blue-400 mb-10">
         Flux
       </h1>
 
-      <nav className="space-y-2">
+      {/* Navigation */}
+      <nav className="space-y-2 flex-1">
         {menuItems.map((item) => {
           const isActive = location.pathname === item.path
 
@@ -36,6 +39,21 @@ function Sidebar() {
           )
         })}
       </nav>
+
+      {/* Login Button */}
+      <div className="border-t border-slate-800 pt-6 mt-6">
+        <Link
+          to="/login"
+          className={`block px-4 py-3 rounded-lg text-center font-medium transition ${
+            location.pathname === '/login'
+              ? 'bg-gradient-to-r from-violet-600 to-blue-600 text-white'
+              : 'border border-blue-500/30 text-blue-400 hover:bg-blue-500/10'
+          }`}
+        >
+          Sign In →
+        </Link>
+      </div>
+
     </aside>
   )
 }
