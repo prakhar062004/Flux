@@ -54,14 +54,14 @@ function Dashboard() {
       <div className="mt-10">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-2xl font-bold text-white">
+             <h2 className="text-2xl font-bold tracking-tight text-slate-800">
               Top Recommendations
-            </h2>
+              </h2>
 
-            <p className="text-slate-400 text-sm mt-1">
-              Opportunities to optimize your AWS infrastructure.
-            </p>
-          </div>
+              <p className="mt-1 text-sm text-slate-500">
+               Opportunities to optimize your AWS infrastructure.
+               </p>
+              </div>
 
           <span className="text-sm text-blue-400">
             Sample data

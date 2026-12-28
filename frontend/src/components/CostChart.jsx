@@ -20,36 +20,75 @@ const costData = [
 
 function CostChart() {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
-      <h2 className="text-lg font-semibold text-white mb-6">
+    <div className="flux-card p-6">
+      <h2 className="mb-2 text-lg font-semibold text-slate-800">
         Monthly AWS Cost Trend
       </h2>
 
-      <div className="w-full h-72">
+      <p className="mb-6 text-sm text-slate-400">
+        Illustrative monthly spending overview
+      </p>
+
+      <div className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={costData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+            <defs>
+              <linearGradient id="costGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#8B5CF6" />
+                <stop offset="100%" stopColor="#14B8A6" />
+              </linearGradient>
+            </defs>
+
+            <CartesianGrid
+              strokeDasharray="4 6"
+              vertical={false}
+              stroke="#E9EAF2"
+            />
 
             <XAxis
               dataKey="month"
-              stroke="#94a3b8"
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#64748B', fontSize: 12 }}
+              dy={10}
             />
 
             <YAxis
-              stroke="#94a3b8"
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#94A3B8', fontSize: 12 }}
               tickFormatter={(value) => `$${value}`}
             />
 
             <Tooltip
-              formatter={(value) => [`$${value}`, 'AWS Cost']}
+              formatter={(value) => [`$${value}`, 'Illustrative Cost']}
+              contentStyle={{
+                background: '#FFFFFF',
+                border: '1px solid #CCFBF1',
+                borderRadius: '12px',
+                boxShadow: '0 8px 25px rgba(0,0,0,0.08)',
+              }}
             />
 
             <Line
               type="monotone"
               dataKey="cost"
-              stroke="#38bdf8"
+              name="Monthly Cost"
+              stroke="url(#costGradient)"
               strokeWidth={3}
-              dot={{ r: 5 }}
+              dot={{
+                r: 4,
+                fill: '#8B5CF6',
+                stroke: '#FFFFFF',
+                strokeWidth: 2,
+              }}
+              activeDot={{
+                r: 7,
+                fill: '#14B8A6',
+                stroke: '#FFFFFF',
+                strokeWidth: 3,
+              }}
+              animationDuration={1400}
             />
           </LineChart>
         </ResponsiveContainer>
