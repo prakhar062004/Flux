@@ -7,6 +7,7 @@ const morgan = require('morgan')
 const welcomeRoutes = require('./src/routes/welcomeRoutes')
 const healthRoutes = require('./src/routes/healthRoutes')
 const notFoundMiddleware = require('./src/middleware/notFoundMiddleware')
+const errorMiddleware = require('./src/middleware/errorMiddleware')
 
 // Load environment variables
 dotenv.config()
@@ -32,8 +33,12 @@ app.use('/', welcomeRoutes)
 app.use('/api/health', healthRoutes)
 
 
+
 // Handle undefined routes (404)
 app.use(notFoundMiddleware)
+
+// Centralized error handler
+app.use(errorMiddleware)
 
 
 
