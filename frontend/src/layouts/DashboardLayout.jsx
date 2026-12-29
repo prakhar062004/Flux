@@ -65,8 +65,7 @@ function DashboardLayout({ children }) {
             {/* Sign In */}
             <Link
               to="/login"
-              className="flux-button rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-3 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 hover:shadow-blue-500/30 sm:px-5"
-            >
+            className="flux-button rounded-md border border-[#E88B00] bg-[#FF9900] px-3 py-2.5 text-sm font-semibold text-[#232F3E] shadow-md shadow-orange-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EC7211] hover:shadow-lg hover:shadow-orange-500/30 sm:px-5"            >
               Sign In →
             </Link>
 
