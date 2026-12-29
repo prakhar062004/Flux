@@ -8,6 +8,7 @@ const welcomeRoutes = require('./src/routes/welcomeRoutes')
 const healthRoutes = require('./src/routes/healthRoutes')
 const notFoundMiddleware = require('./src/middleware/notFoundMiddleware')
 const errorMiddleware = require('./src/middleware/errorMiddleware')
+const config = require('./src/config/env')
 
 // Load environment variables
 dotenv.config()
@@ -19,7 +20,7 @@ const app = express()
 app.use(helmet())
 
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5174',
+origin: config.frontendUrl,
   credentials: true,
 }))
 
@@ -43,8 +44,10 @@ app.use(errorMiddleware)
 
 
 // Start server
-const PORT = process.env.PORT || 5000
+const PORT = config.port
+
 
 app.listen(PORT, () => {
   console.log(`Flux backend running on port ${PORT}`)
+  console.log(`Environment: ${config.nodeEnv}`)
 })
