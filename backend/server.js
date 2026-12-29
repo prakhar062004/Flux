@@ -4,6 +4,8 @@ const cors = require('cors')
 const dotenv = require('dotenv')
 const helmet = require('helmet')
 const morgan = require('morgan')
+const welcomeRoutes = require('./src/routes/welcomeRoutes')
+const healthRoutes = require('./src/routes/healthRoutes')
 
 // Load environment variables
 dotenv.config()
@@ -23,22 +25,10 @@ app.use(express.json())
 app.use(morgan('dev'))
 
 // Welcome API
-app.get('/', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Welcome to Flux API!',
-    version: '1.0.0',
-  })
-})
+app.use('/', welcomeRoutes)
 
 // Health check API
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Flux backend is running successfully!',
-    timestamp: new Date().toISOString(),
-  })
-})
+app.use('/api/health', healthRoutes)
 
 // Start server
 const PORT = process.env.PORT || 5000
