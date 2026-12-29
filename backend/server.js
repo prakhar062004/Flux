@@ -6,6 +6,7 @@ const helmet = require('helmet')
 const morgan = require('morgan')
 const welcomeRoutes = require('./src/routes/welcomeRoutes')
 const healthRoutes = require('./src/routes/healthRoutes')
+const notFoundMiddleware = require('./src/middleware/notFoundMiddleware')
 
 // Load environment variables
 dotenv.config()
@@ -29,6 +30,12 @@ app.use('/', welcomeRoutes)
 
 // Health check API
 app.use('/api/health', healthRoutes)
+
+
+// Handle undefined routes (404)
+app.use(notFoundMiddleware)
+
+
 
 // Start server
 const PORT = process.env.PORT || 5000
