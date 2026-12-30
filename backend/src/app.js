@@ -1,19 +1,18 @@
-
-const express = require('express')
-const cors = require('cors')
-const helmet = require('helmet')
-const morgan = require('morgan')
+import express from 'express'
+import cors from 'cors'
+import helmet from 'helmet'
+import morgan from 'morgan'
 
 // Configuration
-const config = require('./config/env')
+import config from './config/env.js'
 
 // Routes
-const welcomeRoutes = require('./routes/welcomeRoutes')
-const healthRoutes = require('./routes/healthRoutes')
+import welcomeRoutes from './routes/welcomeRoutes.js'
+import healthRoutes from './routes/healthRoutes.js'
 
 // Middleware
-const notFoundMiddleware = require('./middleware/notFoundMiddleware')
-const errorMiddleware = require('./middleware/errorMiddleware')
+import notFoundMiddleware from './middleware/notFoundMiddleware.js'
+import errorMiddleware from './middleware/errorMiddleware.js'
 
 // Initialize Express
 const app = express()
@@ -37,4 +36,4 @@ app.use('/api/health', healthRoutes)
 app.use(notFoundMiddleware)
 app.use(errorMiddleware)
 
-module.exports = app
+export default app

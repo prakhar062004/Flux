@@ -1,9 +1,8 @@
+import express from 'express'
+import { getWelcomeMessage } from '../controllers/welcomeController.js'
 
-const express = require('express')
 const router = express.Router()
-
-const { getWelcomeMessage } = require('../controllers/welcomeController')
 
 router.get('/', getWelcomeMessage)
 
-module.exports = router
+export default router

@@ -1,6 +1,6 @@
 
-const app = require('./src/app')
-const config = require('./src/config/env')
+import app from './src/app.js'
+import config from './src/config/env.js'
 
 // Start the server
 app.listen(config.port, () => {
