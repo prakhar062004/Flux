@@ -11,6 +11,7 @@ import prisma from './config/database.js'
 // Routes
 import welcomeRoutes from './routes/welcomeRoutes.js'
 import healthRoutes from './routes/healthRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 
 // Middleware
 import notFoundMiddleware from './middleware/notFoundMiddleware.js'
@@ -33,7 +34,7 @@ app.use(morgan('dev'))
 // Application routes
 app.use('/', welcomeRoutes)
 app.use('/api/health', healthRoutes)
-
+app.use('/api/users', userRoutes)
 // Error handling
 app.use(notFoundMiddleware)
 app.use(errorMiddleware)
