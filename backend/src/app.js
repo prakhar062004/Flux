@@ -6,6 +6,8 @@ import morgan from 'morgan'
 // Configuration
 import config from './config/env.js'
 
+import prisma from './config/database.js'
+
 // Routes
 import welcomeRoutes from './routes/welcomeRoutes.js'
 import healthRoutes from './routes/healthRoutes.js'
