@@ -1,0 +1,12 @@
+
+import 'dotenv/config'
+import { OAuth2Client } from 'google-auth-library'
+
+// Google OAuth configuration
+const googleOAuthClient = new OAuth2Client(
+  process.env.GOOGLE_CLIENT_ID,
+  process.env.GOOGLE_CLIENT_SECRET,
+  process.env.GOOGLE_CALLBACK_URL
+)
+
+export default googleOAuthClient
