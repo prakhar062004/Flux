@@ -2,6 +2,8 @@ import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 import morgan from 'morgan'
+import sessionMiddleware from './config/session.js'
+import authRoutes from './routes/authRoutes.js'
 
 // Configuration
 import config from './config/env.js'
@@ -31,10 +33,15 @@ app.use(cors({
 app.use(express.json())
 app.use(morgan('dev'))
 
+app.use(sessionMiddleware)
+
+
+
 // Application routes
 app.use('/', welcomeRoutes)
 app.use('/api/health', healthRoutes)
 app.use('/api/users', userRoutes)
+app.use('/api/auth', authRoutes)
 // Error handling
 app.use(notFoundMiddleware)
 app.use(errorMiddleware)
