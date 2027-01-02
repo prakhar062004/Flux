@@ -5,6 +5,7 @@ import {
   googleLogin,
   googleCallback,
   getCurrentUser,
+  logout,
 } from '../controllers/authController.js'
 
 const router = express.Router()
@@ -17,5 +18,8 @@ router.get('/google/callback', googleCallback)
 
 // Get currently authenticated user
 router.get('/me', getCurrentUser)
+
+// Logout the current user
+router.post('/logout', logout)
 
 export default router

@@ -1,6 +1,8 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
+import { AuthProvider } from './context/AuthContext'
+
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import AWSAccounts from './pages/AWSAccounts'
@@ -9,24 +11,26 @@ import ScanHistory from './pages/ScanHistory'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
 
-        <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Dashboard />} />
 
-        <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login />} />
 
-        <Route path="/aws-accounts" element={<AWSAccounts />} />
+          <Route path="/aws-accounts" element={<AWSAccounts />} />
 
-        <Route path="/recommendations" element={<Recommendations />} />
+          <Route path="/recommendations" element={<Recommendations />} />
 
-        <Route path="/scan-history" element={<ScanHistory />} />
+          <Route path="/scan-history" element={<ScanHistory />} />
 
-        {/* Redirect unknown URLs to Dashboard */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+          {/* Redirect unknown URLs to Dashboard */}
+          <Route path="*" element={<Navigate to="/" replace />} />
 
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
 

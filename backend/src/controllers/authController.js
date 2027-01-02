@@ -56,7 +56,7 @@ export const googleCallback = async (req, res, next) => {
     })
 
     if (user) {
-      // Prevent linking a different Google account to an existing user
+      // Prevent linking a different Google account
       if (user.googleId && user.googleId !== payload.sub) {
         return res.status(409).json({
           success: false,
@@ -64,7 +64,7 @@ export const googleCallback = async (req, res, next) => {
         })
       }
 
-      // Update existing user with Google profile details
+      // Update existing user details
       user = await prisma.user.update({
         where: { id: user.id },
         data: {
@@ -114,7 +114,6 @@ export const googleCallback = async (req, res, next) => {
 // Step 3: Get the currently authenticated user
 export const getCurrentUser = async (req, res, next) => {
   try {
-    // Check whether a user is logged in
     if (!req.session.userId) {
       return res.status(401).json({
         success: false,
@@ -122,7 +121,6 @@ export const getCurrentUser = async (req, res, next) => {
       })
     }
 
-    // Find the logged-in user in PostgreSQL
     const user = await prisma.user.findUnique({
       where: {
         id: req.session.userId,
@@ -152,4 +150,26 @@ export const getCurrentUser = async (req, res, next) => {
   } catch (error) {
     next(error)
   }
+}
+
+// Step 4: Logout the currently authenticated user
+export const logout = (req, res, next) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return next(error)
+    }
+
+    // Clear the session cookie from the browser
+    res.clearCookie('flux.sid', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+    })
+
+    return res.status(200).json({
+      success: true,
+      message: 'Logged out successfully.',
+    })
+  })
 }
