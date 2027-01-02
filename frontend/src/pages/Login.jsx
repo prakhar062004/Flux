@@ -1,3 +1,4 @@
+import { loginWithGoogle } from '../services/authService'
 
 function Login() {
   return (
@@ -129,8 +130,9 @@ function Login() {
               {/* Google sign-in button */}
               <button
                 type="button"
-                className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-5 py-4 font-semibold text-slate-900 transition duration-300 hover:bg-slate-200 active:scale-[0.98]"
-              >
+                  onClick={loginWithGoogle}
+                  className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-5 py-4 font-semibold text-slate-900 transition duration-300 hover:bg-slate-200 active:scale-[0.98]"
+>
                 <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden="true">
                   <path fill="#EA4335" d="M24 9.5c3.5 0 6.3 1.2 8.4 3.2l6.2-6.2C34.8 2.5 29.9 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.3 5.7C11.8 13.1 17.4 9.5 24 9.5Z"/>
                   <path fill="#4285F4" d="M46.1 24.5c0-1.6-.2-3.1-.5-4.5H24v9h12.4c-.6 3-2.3 5.5-4.9 7.2l7.3 5.7c4.6-4.2 7.3-10.3 7.3-17.4Z"/>
